@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>نظام تسويق ديناميكي</title>
+    <style>
+      :root {
+        --primary: #2e86ab;
+        --primary-dark: #1b5e7a;
+        --primary-light: #5ba8d3;
+        --secondary: #a23b72;
+        --secondary-dark: #7d2a58;
+        --accent: #f18f01;
+        --success: #4cb944;
+        --success-dark: #3a8c32;
+        --warning: #f4a259;
+        --danger: #e71d36;
+        --bg: #f8f9fa;
+        --card: #ffffff;
+        --muted: #6c757d;
+        --border: #e9ecef;
+        --text: #212529;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --gradient: linear-gradient(135deg, #2e86ab, #1b5e7a);
+        --gradient-secondary: linear-gradient(135deg, #a23b72, #7d2a58);
+        --gradient-success: linear-gradient(135deg, #4cb944, #3a8c32);
+        --gradient-accent: linear-gradient(135deg, #f18f01, #d87e00);
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        background: var(--gradient);
+        color: #fff;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+        background-size: cover;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        position: relative;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 15px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .cols-3 {
+        grid-template-columns: 1fr 380px 300px;
+      }
+
+      .card {
+        background: var(--card);
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .card-header h3 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      label {
+        display: block;
+        margin: 12px 0 8px;
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+        font-size: 14px;
+        transition: all 0.3s;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(46, 134, 171, 0.2);
+      }
+
+      button {
+        padding: 14px 18px;
+        border-radius: 12px;
+        border: 0;
+        background: var(--primary);
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      button:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      button.secondary {
+        background: var(--secondary);
+      }
+
+      button.secondary:hover {
+        background: var(--secondary-dark);
+      }
+
+      button.danger {
+        background: var(--danger);
+      }
+
+      button.danger:hover {
+        background: #c41e3a;
+      }
+
+      button.warning {
+        background: var(--warning);
+      }
+
+      button.warning:hover {
+        background: #e69138;
+      }
+
+      button.success {
+        background: var(--success);
+      }
+
+      button.success:hover {
+        background: var(--success-dark);
+      }
+
+      button.outline {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+      }
+
+      button.outline:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 14px;
+        border-bottom: 1px solid #f0f2f5;
+        text-align: right;
+      }
+
+      th {
+        background: #f8fafc;
+        color: var(--muted);
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .small {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .actions button {
+        margin-left: 8px;
+      }
+
+      .rtl-table th,
+      .rtl-table td {
+        text-align: right;
+      }
+
+      footer {
+        margin-top: 25px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 15px;
+      }
+
+      .search {
+        display: flex;
+        gap: 10px;
+      }
+
+      .flex {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      canvas {
+        width: 100%;
+        height: 200px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+      }
+
+      .stat-card {
+        background: var(--card);
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        text-align: center;
+        transition: transform 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary);
+      }
+
+      .stat-card:nth-child(2)::before {
+        background: var(--secondary);
+      }
+
+      .stat-card:nth-child(3)::before {
+        background: var(--success);
+      }
+
+      .stat-card:nth-child(4)::before {
+        background: var(--accent);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 6px;
+      }
+
+      .stat-card:nth-child(2) .stat-value {
+        color: var(--secondary);
+      }
+
+      .stat-card:nth-child(3) .stat-value {
+        color: var(--success);
+      }
+
+      .stat-card:nth-child(4) .stat-value {
+        color: var(--accent);
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 18px;
+        background: #f8f9fa;
+        border-radius: 12px 12px 0 0;
+        padding: 6px;
+      }
+
+      .tab {
+        padding: 12px 18px;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: all 0.3s;
+        flex: 1;
+        text-align: center;
+        font-weight: 500;
+      }
+
+      .tab.active {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 2px 6px rgba(46, 134, 171, 0.3);
+      }
+
+      .tab:hover:not(.active) {
+        background: rgba(46, 134, 171, 0.1);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.4s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .employee-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.2s;
+      }
+
+      .employee-item:hover {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      .employee-item:last-child {
+        border-bottom: none;
+      }
+
+      .employee-name {
+        font-weight: 500;
+      }
+
+      .chart-container {
+        position: relative;
+        height: 250px;
+        margin-top: 12px;
+      }
+
+      .sales-summary {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 18px;
+        padding: 14px;
+        background: #f8f9fa;
+        border-radius: 12px;
+      }
+
+      .summary-item {
+        text-align: center;
+      }
+
+      .summary-value {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--primary);
+      }
+
+      .summary-label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .badge.success {
+        background: rgba(76, 185, 68, 0.2);
+        color: var(--success-dark);
+      }
+
+      .badge.warning {
+        background: rgba(244, 162, 89, 0.2);
+        color: var(--warning);
+      }
+
+      .badge.danger {
+        background: rgba(231, 29, 54, 0.2);
+        color: var(--danger);
+      }
+
+      @media (max-width: 980px) {
+        .cols-3 {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+
+        .container {
+          padding: 10px;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .controls {
+          flex-direction: column;
+        }
+
+        .controls button {
+          width: 100%;
+        }
+
+        .tabs {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>🚀 نظام تسويق ديناميكي</h1>
+      <div class="muted">
+        المخزن: جداول منتجات، موظفين، ومبيعات — بيانات تحفظ محليًا
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- إحصائيات سريعة -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="totalProducts">0</div>
+          <div class="stat-label">إجمالي المنتجات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalEmployees">0</div>
+          <div class="stat-label">إجمالي الموظفين</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalSales">0</div>
+          <div class="stat-label">إجمالي المبيعات</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalRevenue">0 ر.س</div>
+          <div class="stat-label">إجمالي الإيرادات</div>
+        </div>
+      </div>
+
+      <div class="grid cols-3">
+        <!-- القسم الأيسر: المنتجات -->
+        <section class="card" id="left">
+          <div class="card-header">
+            <h3>📦 قائمة المنتجات</h3>
+            <div class="badge success" id="productsCount">0 منتج</div>
+          </div>
+          <div class="controls" style="margin-bottom: 10px">
+            <input id="searchProduct" placeholder="🔍 ابحث عن منتج أو فلتر" />
+            <button class="small" id="addProductBtn">➕ إضافة منتج جديد</button>
+            <button class="small secondary" id="exportBtn">
+              📤 تصدير JSON
+            </button>
+            <input
+              type="file"
+              id="importFile"
+              style="display: none"
+              accept="application/json"
+            />
+            <button class="small warning" id="importBtn">
+              📥 استيراد JSON
+            </button>
+          </div>
+          <div style="max-height: 320px; overflow: auto; margin-top: 10px">
+            <table class="rtl-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th>اسم المنتج</th>
+                  <th>الكمية</th>
+                  <th>سعر الوحدة</th>
+                  <th>الموظف المسؤول</th>
+                  <th>أفعال</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- القسم الأوسط: النماذج -->
+        <aside class="card" id="middle">
+          <div class="tabs">
+            <div class="tab active" data-tab="products">📦 المنتجات</div>
+            <div class="tab" data-tab="employees">👥 الموظفين</div>
+            <div class="tab" data-tab="sales">💰 المبيعات</div>
+          </div>
+
+          <!-- تبويب المنتجات -->
+          <div class="tab-content active" id="products-tab">
+            <h3>إضافة / تعديل منتج</h3>
+            <form id="productForm">
+              <input type="hidden" id="productId" />
+              <label>اسم المنتج</label>
+              <input id="productName" required />
+              <label>الكمية</label>
+              <input id="productQty" type="number" min="0" value="0" required />
+              <label>سعر الوحدة</label>
+              <input
+                id="productPrice"
+                type="number"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+              />
+              <label>الموظف المسؤول</label>
+              <select id="productEmployee"></select>
+              <div style="margin-top: 15px" class="flex">
+                <button id="saveProduct" type="submit" class="success">
+                  💾 حفظ المنتج
+                </button>
+                <button id="resetProduct" type="button" class="outline">
+                  🔄 إعادة تعيين
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- تبويب الموظفين -->
+          <div class="tab-content" id="employees-tab">
+            <h3>👥 إدارة الموظفين</h3>
+            <form id="employeeForm">
+              <input type="hidden" id="employeeId" />
+              <label>اسم الموظف</label>
+              <input id="employeeName" required />
+              <div style="margin-top: 15px" class="flex">
+                <button id="saveEmployee" type="submit" class="success">
+                  💾 حفظ الموظف
+                </button>
+                <button id="resetEmployee" type="button" class="outline">
+                  🔄 إعادة تعيين
+                </button>
+              </div>
+            </form>
+
+            <hr style="margin: 18px 0" />
+            <h4>قائمة الموظفين</h4>
+            <div class="search" style="margin-bottom: 15px">
+              <input id="searchEmployee" placeholder="🔍 ابحث عن موظف" />
+            </div>
+            <div style="max-height: 200px; overflow: auto">
+              <div id="employeesList"></div>
+            </div>
+          </div>
+
+          <!-- تبويب المبيعات -->
+          <div class="tab-content" id="sales-tab">
+            <h3>💰 تسجيل مبيعات</h3>
+            <form id="saleForm">
+              <label>المنتج</label>
+              <select id="saleProduct" required></select>
+              <label>الكمية المباعة</label>
+              <input id="saleQty" type="number" min="1" value="1" required />
+              <label>سعر البيع</label>
+              <input
+                id="salePrice"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+              />
+              <label>الموظف المسؤول</label>
+              <select id="saleEmployee" required></select>
+              <div style="margin-top: 15px" class="flex">
+                <button id="saveSale" type="submit" class="success">
+                  💰 تسجيل المبيعات
+                </button>
+                <button id="resetSale" type="button" class="outline">
+                  🔄 إعادة تعيين
+                </button>
+              </div>
+            </form>
+          </div>
+        </aside>
+
+        <!-- القسم الأيمن: المبيعات والإحصائيات -->
+        <aside class="card" id="right">
+          <div class="card-header">
+            <h3>📊 إحصائيات المبيعات</h3>
+            <div class="badge success" id="salesTrend">↑ متزايد</div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="salesChart"></canvas>
+          </div>
+
+          <div class="sales-summary">
+            <div class="summary-item">
+              <div class="summary-value" id="todaySales">0</div>
+              <div class="summary-label">مبيعات اليوم</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-value" id="weekSales">0</div>
+              <div class="summary-label">مبيعات الأسبوع</div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-value" id="monthSales">0</div>
+              <div class="summary-label">مبيعات الشهر</div>
+            </div>
+          </div>
+
+          <h4 style="margin-top: 18px">🔄 آخر المبيعات</h4>
+          <div style="max-height: 150px; overflow: auto; margin-bottom: 18px">
+            <table id="salesTable">
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>الكمية</th>
+                  <th>الإيراد</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody"></tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer>نظام تسويق ديناميكي - جميع الحقوق محفوظة &copy; 2023</footer>
+
+    <script>
+      // البيانات الأولية
+      let products =
+        JSON.parse(localStorage.getItem("marketingProducts")) || [];
+      let employees =
+        JSON.parse(localStorage.getItem("marketingEmployees")) || [];
+      let sales = JSON.parse(localStorage.getItem("marketingSales")) || [];
+
+      // عناصر DOM
+      const productsTableBody = document.getElementById("productsTableBody");
+      const employeesList = document.getElementById("employeesList");
+      const salesTableBody = document.getElementById("salesTableBody");
+      const productForm = document.getElementById("productForm");
+      const employeeForm = document.getElementById("employeeForm");
+      const saleForm = document.getElementById("saleForm");
+      const searchProduct = document.getElementById("searchProduct");
+      const searchEmployee = document.getElementById("searchEmployee");
+      const productEmployee = document.getElementById("productEmployee");
+      const saleProduct = document.getElementById("saleProduct");
+      const saleEmployee = document.getElementById("saleEmployee");
+      const tabs = document.querySelectorAll(".tab");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      // تهيئة التطبيق
+      document.addEventListener("DOMContentLoaded", function () {
+        renderProducts();
+        renderEmployees();
+        renderSales();
+        updateStats();
+        setupEventListeners();
+        renderSalesChart();
+      });
+
+      // إعداد المستمعين للأحداث
+      function setupEventListeners() {
+        // أحداث النماذج
+        productForm.addEventListener("submit", saveProduct);
+        employeeForm.addEventListener("submit", saveEmployee);
+        saleForm.addEventListener("submit", saveSale);
+
+        // أحداث الأزرار
+        document
+          .getElementById("addProductBtn")
+          .addEventListener("click", resetProductForm);
+        document
+          .getElementById("resetProduct")
+          .addEventListener("click", resetProductForm);
+        document
+          .getElementById("resetEmployee")
+          .addEventListener("click", resetEmployeeForm);
+        document
+          .getElementById("resetSale")
+          .addEventListener("click", resetSaleForm);
+        document
+          .getElementById("exportBtn")
+          .addEventListener("click", exportData);
+        document
+          .getElementById("importBtn")
+          .addEventListener("click", () =>
+            document.getElementById("importFile").click()
+          );
+        document
+          .getElementById("importFile")
+          .addEventListener("change", importData);
+
+        // أحداث البحث
+        searchProduct.addEventListener("input", renderProducts);
+        searchEmployee.addEventListener("input", renderEmployees);
+
+        // أحداث التبويبات
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const tabId = tab.getAttribute("data-tab");
+            activateTab(tabId);
+          });
+        });
+
+        // تحديث سعر البيع عند اختيار منتج
+        saleProduct.addEventListener("change", function () {
+          const productId = this.value;
+          const product = products.find((p) => p.id === productId);
+          if (product) {
+            document.getElementById("salePrice").value = product.price;
+          }
+        });
+      }
+
+      // تفعيل تبويب
+      function activateTab(tabId) {
+        tabs.forEach((tab) => {
+          if (tab.getAttribute("data-tab") === tabId) {
+            tab.classList.add("active");
+          } else {
+            tab.classList.remove("active");
+          }
+        });
+
+        tabContents.forEach((content) => {
+          if (content.id === `${tabId}-tab`) {
+            content.classList.add("active");
+          } else {
+            content.classList.remove("active");
+          }
+        });
+      }
+
+      // عرض المنتجات
+      function renderProducts() {
+        const searchTerm = searchProduct.value.toLowerCase();
+        const filteredProducts = products.filter((product) =>
+          product.name.toLowerCase().includes(searchTerm)
+        );
+
+        productsTableBody.innerHTML = "";
+
+        filteredProducts.forEach((product) => {
+          const employee = employees.find(
+            (emp) => emp.id === product.employeeId
+          );
+          const employeeName = employee ? employee.name : "غير معين";
+
+          const row = document.createElement("tr");
+          row.innerHTML = `
+      <td>${product.name}</td>
+      <td>
+        ${product.quantity} 
+        ${
+          product.quantity < 10 ? '<span class="badge danger">منخفض</span>' : ""
+        }
+      </td>
+      <td>${product.price.toFixed(2)} ر.س</td>
+      <td>${employeeName}</td>
+      <td class="actions">
+        <button class="small secondary" onclick="editProduct('${
+          product.id
+        }')">✏️ تعديل</button>
+        <button class="small danger" onclick="deleteProduct('${
+          product.id
+        }')">🗑️ حذف</button>
+      </td>
+    `;
+          productsTableBody.appendChild(row);
+        });
+
+        updateEmployeeSelects();
+        updateStats();
+        document.getElementById(
+          "productsCount"
+        ).textContent = `${filteredProducts.length} منتج`;
+      }
+
+      // عرض الموظفين
+      function renderEmployees() {
+        const searchTerm = searchEmployee.value.toLowerCase();
+        const filteredEmployees = employees.filter((employee) =>
+          employee.name.toLowerCase().includes(searchTerm)
+        );
+
+        employeesList.innerHTML = "";
+
+        filteredEmployees.forEach((employee) => {
+          const employeeProducts = products.filter(
+            (p) => p.employeeId === employee.id
+          );
+
+          const employeeItem = document.createElement("div");
+          employeeItem.className = "employee-item";
+          employeeItem.innerHTML = `
+      <span class="employee-name">
+        ${employee.name} 
+        <span class="badge ${
+          employeeProducts.length > 0 ? "success" : "muted"
+        }">${employeeProducts.length} منتج</span>
+      </span>
+      <div>
+        <button class="small secondary" onclick="editEmployee('${
+          employee.id
+        }')">✏️ تعديل</button>
+        <button class="small danger" onclick="deleteEmployee('${
+          employee.id
+        }')">🗑️ حذف</button>
+      </div>
+    `;
+          employeesList.appendChild(employeeItem);
+        });
+
+        updateEmployeeSelects();
+        updateStats();
+      }
+
+      // عرض المبيعات
+      function renderSales() {
+        salesTableBody.innerHTML = "";
+
+        // عرض آخر 5 مبيعات
+        const recentSales = sales.slice(-5).reverse();
+
+        recentSales.forEach((sale) => {
+          const product = products.find((p) => p.id === sale.productId);
+          const productName = product ? product.name : "منتج محذوف";
+
+          const row = document.createElement("tr");
+          row.innerHTML = `
+      <td>${productName}</td>
+      <td>${sale.quantity}</td>
+      <td>${sale.total.toFixed(2)} ر.س</td>
+    `;
+          salesTableBody.appendChild(row);
+        });
+
+        updateStats();
+        renderSalesChart();
+      }
+
+      // تحديث قوائم الاختيار للموظفين
+      function updateEmployeeSelects() {
+        const employeeSelects = [productEmployee, saleEmployee];
+
+        employeeSelects.forEach((select) => {
+          select.innerHTML = '<option value="">اختر موظف</option>';
+
+          employees.forEach((employee) => {
+            const option = document.createElement("option");
+            option.value = employee.id;
+            option.textContent = employee.name;
+            select.appendChild(option);
+          });
+        });
+
+        // تحديث قائمة المنتجات في نموذج المبيعات
+        saleProduct.innerHTML = '<option value="">اختر منتج</option>';
+
+        products.forEach((product) => {
+          const option = document.createElement("option");
+          option.value = product.id;
+          option.textContent = `${product.name} (${product.quantity} متبقي)`;
+          option.disabled = product.quantity <= 0;
+          saleProduct.appendChild(option);
+        });
+      }
+
+      // حفظ المنتج
+      function saveProduct(e) {
+        e.preventDefault();
+
+        const productId = document.getElementById("productId").value;
+        const name = document.getElementById("productName").value;
+        const quantity = parseInt(document.getElementById("productQty").value);
+        const price = parseFloat(document.getElementById("productPrice").value);
+        const employeeId = document.getElementById("productEmployee").value;
+
+        if (productId) {
+          // تعديل منتج موجود
+          const index = products.findIndex((p) => p.id === productId);
+          if (index !== -1) {
+            products[index] = {
+              ...products[index],
+              name,
+              quantity,
+              price,
+              employeeId,
+            };
+          }
+        } else {
+          // إضافة منتج جديد
+          const newProduct = {
+            id: generateId(),
+            name,
+            quantity,
+            price,
+            employeeId,
+          };
+          products.push(newProduct);
+        }
+
+        saveToLocalStorage();
+        renderProducts();
+        resetProductForm();
+
+        // عرض رسالة نجاح
+        showNotification("تم حفظ المنتج بنجاح!", "success");
+      }
+
+      // حفظ الموظف
+      function saveEmployee(e) {
+        e.preventDefault();
+
+        const employeeId = document.getElementById("employeeId").value;
+        const name = document.getElementById("employeeName").value;
+
+        if (employeeId) {
+          // تعديل موظف موجود
+          const index = employees.findIndex((e) => e.id === employeeId);
+          if (index !== -1) {
+            employees[index] = { ...employees[index], name };
+          }
+        } else {
+          // إضافة موظف جديد
+          const newEmployee = {
+            id: generateId(),
+            name,
+          };
+          employees.push(newEmployee);
+        }
+
+        saveToLocalStorage();
+        renderEmployees();
+        resetEmployeeForm();
+
+        // عرض رسالة نجاح
+        showNotification("تم حفظ الموظف بنجاح!", "success");
+      }
+
+      // حفظ المبيعات
+      function saveSale(e) {
+        e.preventDefault();
+
+        const productId = document.getElementById("saleProduct").value;
+        const quantity = parseInt(document.getElementById("saleQty").value);
+        const price = parseFloat(document.getElementById("salePrice").value);
+        const employeeId = document.getElementById("saleEmployee").value;
+
+        const product = products.find((p) => p.id === productId);
+
+        if (!product) {
+          showNotification("المنتج غير موجود!", "danger");
+          return;
+        }
+
+        if (product.quantity < quantity) {
+          showNotification("الكمية المتاحة غير كافية!", "danger");
+          return;
+        }
+
+        // تحديث كمية المنتج
+        product.quantity -= quantity;
+
+        // تسجيل عملية البيع
+        const newSale = {
+          id: generateId(),
+          productId,
+          quantity,
+          price,
+          total: quantity * price,
+          employeeId,
+          date: new Date().toISOString(),
+        };
+
+        sales.push(newSale);
+
+        saveToLocalStorage();
+        renderProducts();
+        renderSales();
+        resetSaleForm();
+
+        // عرض رسالة نجاح
+        showNotification("تم تسجيل عملية البيع بنجاح!", "success");
+      }
+
+      // تعديل منتج
+      function editProduct(id) {
+        const product = products.find((p) => p.id === id);
+        if (product) {
+          document.getElementById("productId").value = product.id;
+          document.getElementById("productName").value = product.name;
+          document.getElementById("productQty").value = product.quantity;
+          document.getElementById("productPrice").value = product.price;
+          document.getElementById("productEmployee").value = product.employeeId;
+
+          activateTab("products");
+        }
+      }
+
+      // تعديل موظف
+      function editEmployee(id) {
+        const employee = employees.find((e) => e.id === id);
+        if (employee) {
+          document.getElementById("employeeId").value = employee.id;
+          document.getElementById("employeeName").value = employee.name;
+
+          activateTab("employees");
+        }
+      }
+
+      // حذف منتج
+      function deleteProduct(id) {
+        if (confirm("هل أنت متأكد من حذف هذا المنتج؟")) {
+          products = products.filter((p) => p.id !== id);
+          saveToLocalStorage();
+          renderProducts();
+          showNotification("تم حذف المنتج بنجاح!", "success");
+        }
+      }
+
+      // حذف موظف
+      function deleteEmployee(id) {
+        if (confirm("هل أنت متأكد من حذف هذا الموظف؟")) {
+          // التحقق من أن الموظف لا يرتبط بأي منتجات
+          const relatedProducts = products.filter((p) => p.employeeId === id);
+          if (relatedProducts.length > 0) {
+            showNotification(
+              "لا يمكن حذف الموظف لأنه مرتبط بمنتجات. يرجى تغيير الموظف المسؤول عن هذه المنتجات أولاً.",
+              "danger"
+            );
+            return;
+          }
+
+          employees = employees.filter((e) => e.id !== id);
+          saveToLocalStorage();
+          renderEmployees();
+          showNotification("تم حذف الموظف بنجاح!", "success");
+        }
+      }
+
+      // إعادة تعيين نموذج المنتج
+      function resetProductForm() {
+        productForm.reset();
+        document.getElementById("productId").value = "";
+      }
+
+      // إعادة تعيين نموذج الموظف
+      function resetEmployeeForm() {
+        employeeForm.reset();
+        document.getElementById("employeeId").value = "";
+      }
+
+      // إعادة تعيين نموذج المبيعات
+      function resetSaleForm() {
+        saleForm.reset();
+        document.getElementById("saleQty").value = 1;
+      }
+
+      // تحديث الإحصائيات
+      function updateStats() {
+        document.getElementById("totalProducts").textContent = products.length;
+        document.getElementById("totalEmployees").textContent =
+          employees.length;
+        document.getElementById("totalSales").textContent = sales.length;
+
+        const totalRevenue = sales.reduce((sum, sale) => sum + sale.total, 0);
+        document.getElementById("totalRevenue").textContent =
+          totalRevenue.toFixed(2) + " ر.س";
+
+        // حساب مبيعات اليوم والأسبوع والشهر
+        const now = new Date();
+        const today = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate()
+        );
+        const weekAgo = new Date(today);
+        weekAgo.setDate(weekAgo.getDate() - 7);
+        const monthAgo = new Date(today);
+        monthAgo.setMonth(monthAgo.getMonth() - 1);
+
+        const todaySales = sales
+          .filter((s) => new Date(s.date) >= today)
+          .reduce((sum, sale) => sum + sale.total, 0);
+        const weekSales = sales
+          .filter((s) => new Date(s.date) >= weekAgo)
+          .reduce((sum, sale) => sum + sale.total, 0);
+        const monthSales = sales
+          .filter((s) => new Date(s.date) >= monthAgo)
+          .reduce((sum, sale) => sum + sale.total, 0);
+
+        document.getElementById("todaySales").textContent =
+          todaySales.toFixed(2);
+        document.getElementById("weekSales").textContent = weekSales.toFixed(2);
+        document.getElementById("monthSales").textContent =
+          monthSales.toFixed(2);
+
+        // تحديث مؤشر اتجاه المبيعات
+        const salesTrend = document.getElementById("salesTrend");
+        if (monthSales > weekSales && weekSales > todaySales) {
+          salesTrend.textContent = "↓ متناقص";
+          salesTrend.className = "badge danger";
+        } else if (monthSales < weekSales && weekSales < todaySales) {
+          salesTrend.textContent = "↑ متزايد";
+          salesTrend.className = "badge success";
+        } else {
+          salesTrend.textContent = "→ مستقر";
+          salesTrend.className = "badge warning";
+        }
+      }
+
+      // تصدير البيانات
+      function exportData() {
+        const data = {
+          products,
+          employees,
+          sales,
+          exportDate: new Date().toISOString(),
+        };
+
+        const dataStr = JSON.stringify(data, null, 2);
+        const dataBlob = new Blob([dataStr], { type: "application/json" });
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(dataBlob);
+        link.download = `marketing_data_${
+          new Date().toISOString().split("T")[0]
+        }.json`;
+        link.click();
+
+        showNotification("تم تصدير البيانات بنجاح!", "success");
+      }
+
+      // استيراد البيانات
+      function importData(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          try {
+            const data = JSON.parse(event.target.result);
+
+            if (data.products && data.employees && data.sales) {
+              if (
+                confirm(
+                  "هل تريد استبدال جميع البيانات الحالية بالبيانات المستوردة؟"
+                )
+              ) {
+                products = data.products;
+                employees = data.employees;
+                sales = data.sales;
+
+                saveToLocalStorage();
+                renderProducts();
+                renderEmployees();
+                renderSales();
+                updateStats();
+
+                showNotification("تم استيراد البيانات بنجاح!", "success");
+              }
+            } else {
+              showNotification(
+                "ملف غير صالح. يرجى التأكد من صيغة الملف.",
+                "danger"
+              );
+            }
+          } catch (error) {
+            showNotification("خطأ في قراءة الملف: " + error.message, "danger");
+          }
+        };
+
+        reader.readAsText(file);
+        e.target.value = ""; // إعادة تعيين حقل الملف
+      }
+
+      // عرض مخطط المبيعات
+      function renderSalesChart() {
+        const ctx = document.getElementById("salesChart").getContext("2d");
+
+        // تجميع المبيعات حسب اليوم في الأسبوع الأخير
+        const dailySales = {};
+        const lastWeek = new Date();
+        lastWeek.setDate(lastWeek.getDate() - 7);
+
+        sales.forEach((sale) => {
+          const saleDate = new Date(sale.date);
+          if (saleDate >= lastWeek) {
+            const day = saleDate.toLocaleDateString("ar-SA", {
+              weekday: "short",
+            });
+            if (!dailySales[day]) {
+              dailySales[day] = 0;
+            }
+            dailySales[day] += sale.total;
+          }
+        });
+
+        // إذا لم يكن هناك بيانات، استخدام بيانات افتراضية
+        const days = [
+          "أحد",
+          "اثنين",
+          "ثلاثاء",
+          "أربعاء",
+          "خميس",
+          "جمعة",
+          "سبت",
+        ];
+        const labels = days.slice(-7); // آخر 7 أيام
+        const data = labels.map((day) => dailySales[day] || 0);
+
+        // تنظيف الرسم البياني السابق
+        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+        // إذا لم يكن هناك بيانات، عرض رسالة
+        if (data.every((val) => val === 0)) {
+          ctx.font = "14px Arial";
+          ctx.fillStyle = "#6b7280";
+          ctx.textAlign = "center";
+          ctx.fillText(
+            "لا توجد بيانات للمبيعات بعد",
+            ctx.canvas.width / 2,
+            ctx.canvas.height / 2
+          );
+          return;
+        }
+
+        // إعداد الرسم البياني
+        const maxValue = Math.max(...data);
+        const barWidth = (ctx.canvas.width - 40) / labels.length;
+        const scale = (ctx.canvas.height - 60) / maxValue;
+
+        // رسم الشبكة
+        ctx.strokeStyle = "#e9ecef";
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 5; i++) {
+          const y = ctx.canvas.height - 40 - (i * (ctx.canvas.height - 60)) / 5;
+          ctx.beginPath();
+          ctx.moveTo(30, y);
+          ctx.lineTo(ctx.canvas.width - 10, y);
+          ctx.stroke();
+        }
+
+        // رسم الأعمدة
+        labels.forEach((label, index) => {
+          const x = 40 + index * barWidth;
+          const height = data[index] * scale;
+          const y = ctx.canvas.height - 40 - height;
+
+          // تدرج اللون
+          const gradient = ctx.createLinearGradient(
+            0,
+            y,
+            0,
+            ctx.canvas.height - 40
+          );
+          gradient.addColorStop(0, "#2E86AB");
+          gradient.addColorStop(1, "#1B5E7A");
+
+          ctx.fillStyle = gradient;
+          ctx.fillRect(x, y, barWidth - 10, height);
+
+          // إضافة ظل
+          ctx.shadowColor = "rgba(0, 0, 0, 0.2)";
+          ctx.shadowBlur = 5;
+          ctx.shadowOffsetX = 2;
+          ctx.shadowOffsetY = 2;
+          ctx.fillRect(x, y, barWidth - 10, height);
+          ctx.shadowColor = "transparent";
+
+          // النص
+          ctx.fillStyle = "#6b7280";
+          ctx.font = "12px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText(label, x + (barWidth - 10) / 2, ctx.canvas.height - 20);
+
+          // قيمة العمود
+          if (data[index] > 0) {
+            ctx.fillStyle = "#212529";
+            ctx.font = "10px Arial";
+            ctx.fillText(
+              data[index].toFixed(0) + " ر.س",
+              x + (barWidth - 10) / 2,
+              y - 5
+            );
+          }
+        });
+      }
+
+      // توليد معرف فريد
+      function generateId() {
+        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+      }
+
+      // حفظ البيانات في التخزين المحلي
+      function saveToLocalStorage() {
+        localStorage.setItem("marketingProducts", JSON.stringify(products));
+        localStorage.setItem("marketingEmployees", JSON.stringify(employees));
+        localStorage.setItem("marketingSales", JSON.stringify(sales));
+      }
+
+      // عرض إشعار
+      function showNotification(message, type) {
+        // إنصراف العنصر إذا كان موجودًا
+        const existingNotification = document.querySelector(".notification");
+        if (existingNotification) {
+          existingNotification.remove();
+        }
+
+        // إنشاء الإشعار
+        const notification = document.createElement("div");
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+
+        // إضافة الأنماط
+        notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 14px 22px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 500;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+    background: ${
+      type === "success" ? "#4CB944" : type === "danger" ? "#E71D36" : "#F4A259"
+    };
+  `;
+
+        document.body.appendChild(notification);
+
+        // إزالة الإشعار بعد 3 ثوانٍ
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 3000);
+      }
+
+      // إضافة أنيميشن للإشعارات
+      const style = document.createElement("style");
+      style.textContent = `
+  @keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+`;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
